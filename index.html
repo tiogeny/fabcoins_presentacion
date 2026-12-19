@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FabCoins | Presentación Red Fab Lab Perú</title>
+  <link rel="icon" type="image/webp" href="assets/logo-icon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="orb orb-blue" aria-hidden="true"></div>
+  <div class="orb orb-green" aria-hidden="true"></div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <img src="assets/logo-icon.webp" alt="FabCoins">
+      <div class="hud-brand-text">Fab<span>Coins</span></div>
+    </div>
+
+    <div class="hud-controls">
+      <span class="slide-counter" id="slideCounter">01 / 08</span>
+
+      <button class="icon-btn" id="themeToggle" type="button" title="Cambiar modo claro/oscuro (T)" aria-label="Cambiar modo claro/oscuro">
+        <svg id="themeIconMoon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="themeIconSun" viewBox="0 0 24 24" aria-hidden="true" style="display:none">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="fullscreenBtn" type="button" title="Pantalla completa (F)" aria-label="Pantalla completa">
+        <svg id="fsEnterIcon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>
+        </svg>
+        <svg id="fsExitIcon" viewBox="0 0 24 24" aria-hidden="true" style="display:none">
+          <path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="restartBtn" type="button" title="Reiniciar (R)" aria-label="Reiniciar presentación">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Deck (8 slides, zero redundancy) -->
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="slide is-active" data-slide="0">
+      <div class="slide-inner">
+        <div class="cover-logos reveal d1">
+          <img class="cover-logo-coin" src="assets/logo-icon.webp" alt="FabCoins Logo">
+          <div class="cover-divider" aria-hidden="true"></div>
+          <img class="cover-logo-fablab" src="assets/fablab-logo.png" alt="Fab Lab">
+        </div>
+
+        <span class="eyebrow is-blue reveal d1">
+          <span class="dot"></span>
+          Red Fab Lab Perú
+        </span>
+
+        <h1 class="mega reveal d2">
+          Fab<span class="accent-blue">Coins</span>
+        </h1>
+
+        <p class="lead reveal d3">
+          La economía circular para la fabricación digital.<br>
+          Más vida para las máquinas. Más oportunidades para los fabbers.
+        </p>
+
+        <div class="reveal d4" style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+          <button class="start-btn" id="startBtn" type="button">
+            Iniciar presentación
+            <span aria-hidden="true">→</span>
+          </button>
+          <span class="kbd-hint">
+            Primera flecha <kbd>→</kbd> solo activa pantalla completa
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: EL DESAFÍO -->
+    <section class="slide" data-slide="1">
+      <div class="slide-inner">
+        <span class="eyebrow is-red reveal d1"><span class="dot"></span>El desafío</span>
+        <h2 class="headline reveal d1">
+          Máquinas <span class="accent-red">apagadas</span>.<br>
+          Talento esperando.
+        </h2>
+
+        <div class="split-grid reveal d2">
+          <article class="card border-red">
+            <span class="eyebrow is-red">En los Fab Labs</span>
+            <h3 class="card-title">Capacidad instalada ociosa</h3>
+            <p class="card-text">
+              Impresoras 3D, cortadoras láser y fresadoras CNC pasan gran parte del día sin uso, pero su mantenimiento sigue costando.
+            </p>
+            <div class="meter-row">
+              <div class="meter-item">
+                <div class="meter-label"><span>Horas libres en equipos</span><span>Frecuente</span></div>
+                <div class="meter-track"><div class="meter-fill red" data-w="72"></div></div>
+              </div>
+              <div class="meter-item">
+                <div class="meter-label"><span>Necesidad de apoyo técnico</span><span>Alta</span></div>
+                <div class="meter-track"><div class="meter-fill red" data-w="58"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card border-blue">
+            <span class="eyebrow is-blue">En los Fabbers</span>
+            <h3 class="card-title">Ganas sin acceso fácil</h3>
+            <p class="card-text">
+              Estudiantes, makers e investigadores tienen ideas y talento, pero no siempre presupuesto directo para reservar máquinas y prototipar.
+            </p>
+            <div class="meter-row">
+              <div class="meter-item">
+                <div class="meter-label"><span>Interés en proyectos reales</span><span>Alto</span></div>
+                <div class="meter-track"><div class="meter-fill blue" data-w="84"></div></div>
+              </div>
+              <div class="meter-item">
+                <div class="meter-label"><span>Talento listo para aportar</span><span>Disponible</span></div>
+                <div class="meter-track"><div class="meter-fill blue" data-w="76"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PASO 1 · QUÉ TOKENIZA EL LAB (3 TIPOS DE ACTIVO) -->
+    <section class="slide" data-slide="2">
+      <div class="slide-inner">
+        <span class="eyebrow is-blue reveal d1"><span class="dot"></span>Paso 1 · En el laboratorio</span>
+        <h2 class="headline reveal d1">
+          El tiempo libre se vuelve <span class="accent-blue">FabCoins</span>
+        </h2>
+        <p class="lead reveal d2">
+          Sin gastar dinero nuevo, cada Fab Lab respalda monedas digitales <strong>(FC)</strong> con su capacidad disponible en 3 tipos de activo:
+        </p>
+
+        <div class="transform-flow reveal d3">
+          <div class="t-node">
+            <div class="t-icon is-blue">
+              <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </div>
+            <h3>Máquina</h3>
+            <p>Impresora 3D, cortadora láser, router CNC, escáner, plotter.</p>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+
+          <div class="t-node">
+            <div class="t-icon is-green">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            </div>
+            <h3>Servicio</h3>
+            <p>Mentorías, asesorías, operación asistida y talleres.</p>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+
+          <div class="t-node highlight">
+            <div class="t-icon is-blue">
+              <svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+            </div>
+            <h3>Espacio</h3>
+            <p>Coworking fab, mesas de ensamblaje, salas y aulas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PASO 2 · MISIONES CLARAS -->
+    <section class="slide" data-slide="3">
+      <div class="slide-inner">
+        <span class="eyebrow is-blue reveal d1"><span class="dot"></span>Paso 2 · Del Lab al Fabber</span>
+        <h2 class="headline reveal d1">
+          Misiones claras.<br>
+          <span class="accent-green">Pago asegurado.</span>
+        </h2>
+
+        <div class="mission-steps reveal d2">
+          <article class="m-step">
+            <div class="m-num">01</div>
+            <h3>El Lab publica</h3>
+            <p>Define una necesidad real: mantenimiento, diseño, prototipo o apoyo técnico.</p>
+          </article>
+
+          <article class="m-step">
+            <div class="m-num">02</div>
+            <h3>Reserva los FC</h3>
+            <p>Los FabCoins de la misión quedan separados y protegidos hasta que se cumpla.</p>
+          </article>
+
+          <article class="m-step">
+            <div class="m-num">03</div>
+            <h3>El Fabber aporta</h3>
+            <p>Postula, ejecuta el encargo con calidad y entrega la evidencia del resultado.</p>
+          </article>
+
+          <article class="m-step is-green">
+            <div class="m-num">04</div>
+            <h3>Recibe sus FC</h3>
+            <p>Cuando el Lab aprueba la entrega, los FabCoins pasan directo al fabber.</p>
+          </article>
+        </div>
+
+        <div class="shield-banner reveal d3">
+          <span>✔</span>
+          <span>Sin fricción ni desconfianza: <strong>si el trabajo se completa, los FC se entregan.</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PASO 3 · QUÉ HACE EL FABBER -->
+    <section class="slide" data-slide="4">
+      <div class="slide-inner">
+        <span class="eyebrow is-green reveal d1"><span class="dot"></span>Paso 3 · Valor en movimiento</span>
+        <h2 class="headline reveal d1">
+          Con sus <span class="accent-green">FC</span>, el fabber construye
+        </h2>
+
+        <div class="uses-grid reveal d2">
+          <article class="use-card">
+            <div class="t-icon is-blue">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+            </div>
+            <h3>Reserva equipos</h3>
+            <p>Usa sus FC para agendar máquinas, servicios o espacios. Al consumirse la hora real, esos FC salen de circulación.</p>
+            <span class="use-tag">Respaldo real · Sin inflación</span>
+          </article>
+
+          <article class="use-card">
+            <div class="t-icon is-green">
+              <svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </div>
+            <h3>Comparte entre pares</h3>
+            <p>Transfiere FC a otros fabbers para colaborar en proyectos, piezas o prototipos en equipo.</p>
+            <span class="use-tag">Colaboración directa</span>
+          </article>
+
+          <article class="use-card">
+            <div class="t-icon is-blue">
+              <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3>Impulso inicial</h3>
+            <p>Si está empezando, puede acceder a créditos de arranque aprobados por su Lab y devolverlos colaborando.</p>
+            <span class="use-tag">Más inclusión</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: SIMULACIÓN EN VIVO (EL CLÍMAX) -->
+    <section class="slide" data-slide="5" id="simSlide">
+      <div class="slide-inner sim-inner">
+        <span class="eyebrow is-green reveal d1"><span class="dot"></span>Simulación en vivo · Usa → para avanzar</span>
+        <h2 class="headline reveal d1" style="font-size: clamp(1.95rem, 4.3vw, 3.45rem);">
+          Así se ve en <span class="accent-blue">números</span> <span class="accent-green">reales</span>
+        </h2>
+
+        <!-- 3 live wallets -->
+        <div class="wallets-row reveal d2">
+          <div class="wallet-card" id="walletLab">
+            <div class="wallet-head">
+              <span class="wallet-label">Fab Lab</span>
+              <span class="wallet-delta" id="deltaLab"></span>
+            </div>
+            <div class="wallet-balance" id="balLab">0 <span>FC</span></div>
+            <div class="wallet-sub" id="subLab">Capacidad aún sin tokenizar</div>
+          </div>
+
+          <div class="wallet-card is-mid" id="walletMission">
+            <div class="wallet-head">
+              <span class="wallet-label">En misión</span>
+              <span class="wallet-delta" id="deltaMission"></span>
+            </div>
+            <div class="wallet-balance" id="balMission">0 <span>FC</span></div>
+            <div class="wallet-sub" id="subMission">Sin misiones activas</div>
+          </div>
+
+          <div class="wallet-card is-green" id="walletFabber">
+            <div class="wallet-head">
+              <span class="wallet-label">Fabber</span>
+              <span class="wallet-delta" id="deltaFabber"></span>
+            </div>
+            <div class="wallet-balance" id="balFabber">0 <span>FC</span></div>
+            <div class="wallet-sub" id="subFabber">Listo para aportar</div>
+          </div>
+        </div>
+
+        <!-- Step narrative & exact math -->
+        <div class="sim-stage reveal d3">
+          <div class="sim-step-badge" id="simStepBadge">Paso 01 / 05</div>
+          <h3 class="sim-title" id="simTitle">Un Lab con equipos en horario de oficina</h3>
+          <p class="sim-desc" id="simDesc">
+            En 1 año, cada máquina tiene ~2,000 horas disponibles. El Lab parte con 0 FC y decide cuánto comprometer.
+          </p>
+
+          <div class="sim-math" id="simMath">
+            <div class="math-chip">
+              <span class="mc-name">Impresora 3D FDM (ej.)</span>
+              <span class="mc-eq">2,000 h/año · <strong>5 FC/h</strong></span>
+            </div>
+            <div class="math-chip">
+              <span class="mc-name">Cortadora Láser CO2 (ej.)</span>
+              <span class="mc-eq">2,000 h/año · <strong>20 FC/h</strong></span>
+            </div>
+          </div>
+
+          <div class="sim-dots" id="simDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: POTENCIAL RED FAB LAB PERÚ -->
+    <section class="slide" data-slide="6">
+      <div class="slide-inner">
+        <span class="eyebrow is-blue reveal d1"><span class="dot"></span>Impacto en la red</span>
+        <h2 class="headline reveal d1">
+          El potencial para la<br>
+          <span class="accent-blue">Red Fab Lab Perú</span>
+        </h2>
+
+        <div class="pillars-grid reveal d2">
+          <article class="pillar">
+            <div class="pillar-num">+USO</div>
+            <h3>Máquinas con más vida</h3>
+            <p>Las horas que hoy se pierden pasan a impulsar proyectos, talleres y soporte técnico dentro de cada laboratorio.</p>
+          </article>
+
+          <article class="pillar is-green">
+            <div class="pillar-num">+RED</div>
+            <h3>Talento activo y conectado</h3>
+            <p>Los fabbers permanecen activos, aprenden haciendo y construyen un historial real de aportes verificados.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-num">+PAÍS</div>
+            <h3>Economía entre labs</h3>
+            <p>Un FabCoin ganado en un laboratorio de una ciudad puede abrir puertas y equipos en otro laboratorio del Perú.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: CIERRE + QR WHATSAPP -->
+    <section class="slide" data-slide="7">
+      <div class="slide-inner">
+        <div class="closing-grid reveal d1">
+          <div class="closing-copy">
+            <span class="eyebrow is-green"><span class="dot"></span>Siguiente paso</span>
+            <h2 class="headline" style="text-align:left;">
+              ¿Activamos el <span class="accent-green">piloto</span><br>
+              en Perú?
+            </h2>
+            <p class="lead" style="text-align:left;">
+              Buscamos los primeros Fab Labs pioneros para probar el ciclo con máquinas reales, fabbers reales y resultados medibles.
+            </p>
+            <div class="closing-pills">
+              <span class="closing-pill">Fab Labs Pioneros</span>
+              <span class="closing-pill">Comunidad Fabber</span>
+              <span class="closing-pill">fabcoins.co</span>
+            </div>
+          </div>
+
+          <div class="qr-card">
+            <div class="qr-badge">
+              <span>●</span>
+              <span>Grupo de WhatsApp</span>
+            </div>
+            <div class="qr-frame">
+              <img src="assets/qr-whatsapp.png" alt="QR para unirse al grupo FabCoins Labs | Piloto en WhatsApp">
+            </div>
+            <h3 class="qr-title">FabCoins Labs | Piloto</h3>
+            <p class="qr-sub">Escanea para unirte al grupo y coordinar el piloto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom HUD -->
+  <footer class="hud-bottom">
+    <div class="nav-arrows">
+      <button class="icon-btn" id="prevBtn" type="button" title="Anterior (←)" aria-label="Diapositiva anterior">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="icon-btn" id="nextBtn" type="button" title="Siguiente (→ o Espacio)" aria-label="Diapositiva siguiente">
+        <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="nav-hint">
+      <span><kbd>←</kbd> <kbd>→</kbd> navegar</span>
+      <span><kbd>F</kbd> pantalla completa</span>
+      <span><kbd>T</kbd> claro / oscuro</span>
+      <span><kbd>R</kbd> inicio</span>
+    </div>
+  </footer>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

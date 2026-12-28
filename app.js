@@ -348,7 +348,8 @@
       math: [
         { name: 'Impresora 3D FDM', eq: '400 h × 5 FC = <strong>2,000 FC</strong>', cls: 'is-green' },
         { name: 'Cortadora Láser CO2', eq: '400 h × 20 FC = <strong>8,000 FC</strong>', cls: 'is-green' },
-        { name: 'Total inicial', eq: '<strong>10,000 FC</strong>', cls: 'is-green' }
+        { name: 'Total anual', eq: '<strong>10,000 FC</strong>', cls: 'is-green' },
+        { name: 'Ritmo sugerido (÷ 12)', eq: '≈ <strong>833 FC / mes</strong>', cls: 'is-amber' }
       ]
     },
     {

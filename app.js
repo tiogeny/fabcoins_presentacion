@@ -105,6 +105,8 @@
   let pollTotalRespondents = 12;
   let currentPollStep = 0;
   let isLiveCsv = false;
+  let lastPollSignature = '';
+  let renderedPollStep = -1;
 
   const pollModeBadge = document.getElementById('pollModeBadge');
   const pollModeText = document.getElementById('pollModeText');
@@ -151,7 +153,7 @@
     return String(n).padStart(2, '0');
   }
 
-  function updatePollUI(step) {
+  function updatePollUI(step, inPlace = false) {
     currentPollStep = Math.max(0, Math.min(pollQuestions.length - 1, step));
     const q = pollQuestions[currentPollStep];
 
@@ -164,30 +166,45 @@
     const maxCount = Math.max(0, ...q.options.map((o) => o.count));
     const denom = q.multi ? Math.max(1, pollTotalRespondents) : Math.max(1, totalVotes);
 
-    pollBarsEl.innerHTML = q.options.map((o) => {
-      const pct = totalVotes === 0 && !q.multi ? 0 : Math.round((o.count / denom) * 100);
-      const isLeader = maxCount > 0 && o.count === maxCount;
-      return `
-        <div class="poll-bar-row ${isLeader ? 'is-leader' : ''}">
-          <div class="poll-bar-head">
-            <span class="poll-bar-label">${o.label}</span>
-            <span class="poll-bar-stats">${pct}%<small>${o.count} ${o.count === 1 ? 'voto' : 'votos'}</small></span>
-          </div>
-          <div class="poll-bar-track">
-            <div class="poll-bar-fill" data-target="${Math.min(100, pct)}"></div>
-          </div>
-        </div>
-      `;
-    }).join('');
+    const existingRows = pollBarsEl.querySelectorAll('.poll-bar-row');
+    const canPatch = inPlace && renderedPollStep === currentPollStep && existingRows.length === q.options.length;
 
-    // Animate bars smoothly on next frame
-    requestAnimationFrame(() => {
+    if (canPatch) {
+      q.options.forEach((o, idx) => {
+        const pct = totalVotes === 0 && !q.multi ? 0 : Math.round((o.count / denom) * 100);
+        const isLeader = maxCount > 0 && o.count === maxCount;
+        const row = existingRows[idx];
+        row.classList.toggle('is-leader', isLeader);
+        row.querySelector('.poll-bar-stats').innerHTML = `${pct}%<small>${o.count} ${o.count === 1 ? 'voto' : 'votos'}</small>`;
+        row.querySelector('.poll-bar-fill').style.width = `${Math.min(100, pct)}%`;
+      });
+    } else {
+      pollBarsEl.innerHTML = q.options.map((o) => {
+        const pct = totalVotes === 0 && !q.multi ? 0 : Math.round((o.count / denom) * 100);
+        const isLeader = maxCount > 0 && o.count === maxCount;
+        return `
+          <div class="poll-bar-row ${isLeader ? 'is-leader' : ''}">
+            <div class="poll-bar-head">
+              <span class="poll-bar-label">${o.label}</span>
+              <span class="poll-bar-stats">${pct}%<small>${o.count} ${o.count === 1 ? 'voto' : 'votos'}</small></span>
+            </div>
+            <div class="poll-bar-track">
+              <div class="poll-bar-fill" data-target="${Math.min(100, pct)}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Animate bars smoothly on next frame
       requestAnimationFrame(() => {
-        pollBarsEl.querySelectorAll('.poll-bar-fill').forEach((bar) => {
-          bar.style.width = `${bar.dataset.target}%`;
+        requestAnimationFrame(() => {
+          pollBarsEl.querySelectorAll('.poll-bar-fill').forEach((bar) => {
+            bar.style.width = `${bar.dataset.target}%`;
+          });
         });
       });
-    });
+      renderedPollStep = currentPollStep;
+    }
 
     const leaders = q.options.filter((o) => o.count === maxCount && maxCount > 0).map((o) => o.label);
     if (leaders.length) {
@@ -255,21 +272,23 @@
       if (!res.ok) return;
       const csv = await res.text();
       const rows = parseCsv(csv).slice(1); // Skip header row
-      pollTotalRespondents = rows.length;
-
-      pollQuestions.forEach((q) => {
-        q.options.forEach((o) => { o.count = 0; });
+      const nextTotal = rows.length;
+      const nextCounts = pollQuestions.map((q) => {
+        const counts = q.options.map(() => 0);
         rows.forEach((r) => {
           const raw = (r[q.csvCol] || '').toLowerCase();
           if (!raw) return;
-          q.options.forEach((o) => {
+          q.options.forEach((o, idx) => {
             const key = o.label.toLowerCase();
             if (q.multi ? raw.includes(key) : raw === key || raw.includes(key)) {
-              o.count += 1;
+              counts[idx] += 1;
             }
           });
         });
+        return counts;
       });
+
+      const nextSignature = `${nextTotal}|${JSON.stringify(nextCounts)}`;
 
       if (!isLiveCsv) {
         isLiveCsv = true;
@@ -278,7 +297,17 @@
         pollSimulateBtn.style.display = 'none';
         if (pollQrHint) pollQrHint.textContent = 'Escanea con tu celular para responder.';
       }
-      updatePollUI(currentPollStep);
+
+      // Solo actualizar el DOM si realmente llegaron respuestas nuevas o cambiaron conteos
+      if (nextSignature === lastPollSignature) return;
+      lastPollSignature = nextSignature;
+
+      pollTotalRespondents = nextTotal;
+      pollQuestions.forEach((q, qi) => {
+        q.options.forEach((o, oi) => { o.count = nextCounts[qi][oi]; });
+      });
+
+      updatePollUI(currentPollStep, true);
     } catch (_) {
       // Keep current state silently if offline
     }

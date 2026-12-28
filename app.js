@@ -22,8 +22,8 @@
   const themeIconMoon = document.getElementById('themeIconMoon');
   const themeIconSun = document.getElementById('themeIconSun');
 
-  const POLL_INDEX = 2; // Slide 3 (0-based)
-  const SIM_INDEX = 7;  // Slide 8 (0-based)
+  const POLL_INDEX = 3; // Slide 4 (0-based)
+  const SIM_INDEX = 8;  // Slide 9 (0-based)
 
   // =========================================================================
   // ENCUESTA EN VIVO (5 PREGUNTAS — DATOS DE EJEMPLO REALISTAS)
@@ -63,8 +63,8 @@
       type: 'Opción única',
       csvCol: 3,
       multi: false,
-      question: '¿Qué necesidad te urge más resolver con misiones?',
-      insightPrefix: 'Primera misión recomendada:',
+      question: '¿Qué tarea o necesidad te urge más resolver en tu Lab?',
+      insightPrefix: 'Primera necesidad detectada:',
       options: [
         { label: 'Mantenimiento / reparación', count: 5 },
         { label: 'Redes y contenido', count: 3 },
@@ -276,7 +276,7 @@
         pollModeBadge.classList.add('is-live');
         pollModeText.textContent = 'En vivo · Google Sheets';
         pollSimulateBtn.style.display = 'none';
-        pollQrHint.textContent = 'Escanea con tu celular para responder sin crear cuenta.';
+        if (pollQrHint) pollQrHint.textContent = 'Escanea con tu celular para responder.';
       }
       updatePollUI(currentPollStep);
     } catch (_) {

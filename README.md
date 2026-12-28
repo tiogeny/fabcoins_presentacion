@@ -8,19 +8,20 @@ Presentación web estática de **11 láminas** tipo *keynote* para explicar visu
 2. Presiona **`→`** (o **`Espacio`**) en la portada para activar **pantalla completa** sin avanzar.
 3. Vuelve a presionar **`→`** para iniciar el recorrido.
 
-## Estructura (11 láminas)
+## Estructura (12 láminas)
 
 1. Portada — FabCoins · Red Fab Lab Perú
 2. El desafío — Máquinas apagadas. Talento esperando.
-3. **Encuesta en vivo (estilo Mentimeter · 5 preguntas)** — Modo Demo con datos de ejemplo o conectada a Google Sheets CSV
-4. Paso 1 — Qué tokeniza el Lab (*Máquina · Servicio · Espacio*)
-5. Paso 2 — Misiones claras y pago asegurado
-6. **Ejemplos reales de misiones y montos en FC** — CM, OpenFab/OpenTalk, Mantenimiento, Proyectos, Módulo expositivo y FabCoins Manager (20%)
-7. Paso 3 — Qué hace el fabber con sus FC
-8. **Simulación en vivo (`10,000 FC`)** — 5 pasos animados con `→` (incluye `100 FC consumidos en producción`)
-9. Impacto en la Red Fab Lab Perú (`+USO` · `+RED` · `+PAÍS`)
-10. **Acompañamiento · Piloto de 2 meses** — 4 fases (semanal → quincenal + WhatsApp)
-11. Cierre + QR WhatsApp (`FabCoins Labs | Piloto`)
+3. **Encuesta · Escanea** — QR grande centrado para responder antes de ver los resultados
+4. **Resultados en vivo (estilo Mentimeter · 5 preguntas)** — Ancho completo conectado a Google Sheets CSV
+5. Paso 1 — Qué son los **FabCoins (`FC`)** + 3 activos (*Máquina · Servicio · Espacio*)
+6. Paso 2 — Misiones claras y pago asegurado
+7. **Ejemplos reales de misiones y montos en FC** — CM, Talleres/Charlas (OpenFab/OpenTalk), Mantenimiento, Proyectos, Módulo expositivo y FabCoins Manager (20%)
+8. Paso 3 — Qué hace el fabber con sus FC
+9. **Simulación en vivo (`10,000 FC`)** — 5 pasos animados con `→` (incluye `100 FC consumidos en producción`)
+10. Impacto en la Red Fab Lab Perú (`+USO` · `+RED` · `+PAÍS`)
+11. **Acompañamiento · Piloto de 2 meses** — 4 fases (semanal → quincenal + WhatsApp)
+12. Cierre + QR WhatsApp (`FabCoins Labs | Piloto`)
 
 ## Encuesta en vivo conectada
 

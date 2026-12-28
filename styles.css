@@ -1247,3 +1247,499 @@ kbd {
   .mission-steps { grid-template-columns: 1fr; }
   .slide { padding: 78px 18px 72px; }
 }
+
+/* ==========================================================================
+   SLIDE 3: LIVE POLL (MENTIMETER-STYLE)
+   ========================================================================== */
+.poll-inner {
+  gap: clamp(12px, 1.8vh, 20px);
+}
+.poll-topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.poll-status-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.poll-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(241, 196, 15, 0.14);
+  border: 1px solid rgba(241, 196, 15, 0.42);
+  color: var(--amber);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.poll-live-badge.is-live {
+  background: rgba(46, 204, 113, 0.14);
+  border-color: rgba(46, 204, 113, 0.45);
+  color: var(--green);
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pollPulse 1.5s ease-in-out infinite;
+}
+@keyframes pollPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.45; }
+}
+.poll-responses-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.poll-sim-btn {
+  appearance: none;
+  border: 1px solid rgba(52, 152, 219, 0.45);
+  background: rgba(52, 152, 219, 0.12);
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, color 0.2s ease;
+}
+.poll-sim-btn:hover {
+  background: var(--blue);
+  color: #ffffff;
+}
+.poll-sim-btn:active { transform: scale(0.96); }
+
+.poll-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.poll-tab {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+.poll-tab:hover { color: var(--text); border-color: var(--border-strong); }
+.poll-tab.is-active {
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  border-color: transparent;
+  color: #0b0c10;
+  box-shadow: 0 0 18px var(--blue-glow);
+}
+
+.poll-stage {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.65fr);
+  gap: clamp(16px, 2.4vw, 28px);
+  align-items: stretch;
+}
+.poll-main-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: clamp(20px, 2.6vw, 30px);
+  box-shadow: var(--shadow);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.poll-q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.poll-q-num {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.poll-q-type {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.poll-question {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.06;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--text);
+}
+
+.poll-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 4px;
+}
+.poll-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.poll-bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.poll-bar-label {
+  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+  font-weight: 600;
+  color: var(--text-soft);
+}
+.poll-bar-row.is-leader .poll-bar-label {
+  color: var(--text);
+}
+.poll-bar-stats {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 700;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.poll-bar-stats small {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+.poll-bar-track {
+  position: relative;
+  height: clamp(18px, 2.4vh, 26px);
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.poll-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  width: 0;
+  background: linear-gradient(90deg, rgba(52, 152, 219, 0.78), rgba(52, 152, 219, 1));
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.poll-bar-row.is-leader .poll-bar-fill {
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  box-shadow: 0 0 18px var(--green-glow);
+}
+.poll-bar-row.is-leader .poll-bar-stats {
+  color: var(--green);
+}
+
+.poll-insight {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: clamp(0.88rem, 1.08vw, 0.98rem);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.poll-insight strong { color: var(--green); }
+
+.poll-side-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: clamp(18px, 2.2vw, 24px);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+.poll-qr-label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.poll-qr-box {
+  width: clamp(132px, 14vw, 172px);
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 10px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 28px var(--green-glow);
+}
+.poll-qr-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.poll-qr-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.poll-qr-hint code {
+  font-family: Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--blue);
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.poll-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.poll-dot {
+  width: 22px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.poll-dot.is-lit { background: var(--blue); }
+.poll-dot.is-current { background: var(--green); }
+
+/* ==========================================================================
+   SLIDE 6: REAL MISSIONS CATALOG
+   ========================================================================== */
+.missions-ref-inner {
+  gap: clamp(12px, 2vh, 22px);
+}
+.missions-catalog-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 20px);
+}
+.mc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: 18px;
+  padding: clamp(16px, 2vw, 22px);
+  text-align: left;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mc-card.is-highlight {
+  border-top-color: var(--green);
+  border-color: rgba(46, 204, 113, 0.45);
+  box-shadow: 0 0 30px var(--green-glow), var(--shadow);
+}
+.mc-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mc-card-head h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.42rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+}
+.mc-range {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--blue);
+  background: rgba(52, 152, 219, 0.14);
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.mc-range.is-green {
+  color: var(--green);
+  background: rgba(46, 204, 113, 0.16);
+}
+.mc-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.mc-card li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: clamp(0.82rem, 1vw, 0.92rem);
+  color: var(--text-muted);
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 5px;
+}
+.mc-card li:last-child { border-bottom: none; padding-bottom: 0; }
+.mc-card li strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+.mc-desc {
+  margin: 0;
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.mc-kpi {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mc-kpi span {
+  font-size: 0.76rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.mc-kpi strong {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+  color: var(--green);
+}
+
+/* ==========================================================================
+   SLIDE 9: 2-MONTH / 4-PHASE ROADMAP
+   ========================================================================== */
+.roadmap-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+.rm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--blue);
+  border-radius: 20px;
+  padding: clamp(18px, 2.3vw, 26px);
+  text-align: left;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rm-card.is-green {
+  border-top-color: var(--green);
+  box-shadow: 0 0 28px var(--green-glow), var(--shadow);
+}
+.rm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rm-phase {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.rm-card.is-green .rm-phase { color: var(--green); }
+.rm-time {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  background: var(--surface-2);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.rm-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+}
+.rm-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.rm-cadence {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+@media (max-width: 960px) {
+  .poll-stage,
+  .missions-catalog-grid,
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+}

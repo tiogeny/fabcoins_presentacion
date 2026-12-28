@@ -1,4 +1,12 @@
 (() => {
+  // =========================================================================
+  // CONFIGURACIÓN DE ENCUESTA EN VIVO (Google Sheets CSV publicado)
+  // 1. En Google Sheets: Archivo → Compartir → Publicar en la web → CSV
+  // 2. Pega el enlace aquí. Si está vacío, se usa automáticamente el MODO DEMO.
+  // =========================================================================
+  const SHEET_CSV_URL = '';
+  const POLL_QR_IMAGE = 'assets/qr-whatsapp.png'; // Reemplaza por el QR de tu Google Form cuando lo tengas
+
   const slides = Array.from(document.querySelectorAll('.slide'));
   const totalSlides = slides.length;
   const slideCounter = document.getElementById('slideCounter');
@@ -14,8 +22,268 @@
   const themeIconMoon = document.getElementById('themeIconMoon');
   const themeIconSun = document.getElementById('themeIconSun');
 
-  const SIM_INDEX = 5; // Slide 6 (0-based)
+  const POLL_INDEX = 2; // Slide 3 (0-based)
+  const SIM_INDEX = 7;  // Slide 8 (0-based)
 
+  // =========================================================================
+  // ENCUESTA EN VIVO (5 PREGUNTAS — DATOS DE EJEMPLO REALISTAS)
+  // =========================================================================
+  const pollQuestions = [
+    {
+      short: 'P1 · Ociosa',
+      type: 'Opción única',
+      csvCol: 1,
+      multi: false,
+      question: '¿Qué % del tiempo tus máquinas están sin uso?',
+      insightPrefix: 'Oportunidad directa:',
+      options: [
+        { label: 'Menos de 25%', count: 1 },
+        { label: '25% – 50%', count: 3 },
+        { label: '50% – 75%', count: 6 },
+        { label: 'Más de 75%', count: 2 }
+      ]
+    },
+    {
+      short: 'P2 · Equipos',
+      type: 'Opción múltiple',
+      csvCol: 2,
+      multi: true,
+      question: '¿Qué equipos tienes con horas disponibles?',
+      insightPrefix: 'Equipo más disponible:',
+      options: [
+        { label: 'Impresora 3D', count: 11 },
+        { label: 'Cortadora Láser', count: 8 },
+        { label: 'CNC / Fresadora', count: 5 },
+        { label: 'Escáner 3D', count: 4 },
+        { label: 'Plotter de corte', count: 6 }
+      ]
+    },
+    {
+      short: 'P3 · Urgencias',
+      type: 'Opción única',
+      csvCol: 3,
+      multi: false,
+      question: '¿Qué necesidad te urge más resolver con misiones?',
+      insightPrefix: 'Primera misión recomendada:',
+      options: [
+        { label: 'Mantenimiento / reparación', count: 5 },
+        { label: 'Redes y contenido', count: 3 },
+        { label: 'Talleres / OpenFab', count: 2 },
+        { label: 'Formulación de proyectos', count: 1 },
+        { label: 'Inventario / orden', count: 1 }
+      ]
+    },
+    {
+      short: 'P4 · Horario',
+      type: 'Opción única',
+      csvCol: 4,
+      multi: false,
+      question: '¿En qué horario tienes más capacidad libre?',
+      insightPrefix: 'Franja ideal para activar:',
+      options: [
+        { label: 'Mañanas', count: 5 },
+        { label: 'Tardes', count: 2 },
+        { label: 'Fines de semana', count: 4 },
+        { label: 'Casi todo el día', count: 1 }
+      ]
+    },
+    {
+      short: 'P5 · Manager',
+      type: 'Opción única',
+      csvCol: 5,
+      multi: false,
+      question: '¿Tienen a alguien que valide misiones (FabCoins Manager)?',
+      insightPrefix: 'Preparación para el piloto:',
+      options: [
+        { label: 'Sí', count: 4 },
+        { label: 'Podríamos asignarlo', count: 6 },
+        { label: 'Necesitamos apoyo', count: 2 }
+      ]
+    }
+  ];
+
+  let pollTotalRespondents = 12;
+  let currentPollStep = 0;
+  let isLiveCsv = false;
+
+  const pollModeBadge = document.getElementById('pollModeBadge');
+  const pollModeText = document.getElementById('pollModeText');
+  const pollResponsesCount = document.getElementById('pollResponsesCount');
+  const pollSimulateBtn = document.getElementById('pollSimulateBtn');
+  const pollTabsWrap = document.getElementById('pollTabs');
+  const pollQNum = document.getElementById('pollQNum');
+  const pollQType = document.getElementById('pollQType');
+  const pollQuestionEl = document.getElementById('pollQuestion');
+  const pollBarsEl = document.getElementById('pollBars');
+  const pollInsightEl = document.getElementById('pollInsight');
+  const pollDotsWrap = document.getElementById('pollDots');
+  const pollQrImg = document.getElementById('pollQrImg');
+  const pollQrHint = document.getElementById('pollQrHint');
+
+  if (pollQrImg) pollQrImg.src = POLL_QR_IMAGE;
+
+  pollQuestions.forEach((q, idx) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'poll-tab';
+    tab.textContent = q.short;
+    tab.addEventListener('click', () => updatePollUI(idx));
+    pollTabsWrap.appendChild(tab);
+
+    const dot = document.createElement('span');
+    dot.className = 'poll-dot';
+    dot.addEventListener('click', () => updatePollUI(idx));
+    pollDotsWrap.appendChild(dot);
+  });
+
+  const pollTabs = Array.from(pollTabsWrap.querySelectorAll('.poll-tab'));
+  const pollDots = Array.from(pollDotsWrap.querySelectorAll('.poll-dot'));
+
+  function pad(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function updatePollUI(step) {
+    currentPollStep = Math.max(0, Math.min(pollQuestions.length - 1, step));
+    const q = pollQuestions[currentPollStep];
+
+    pollQNum.textContent = `Pregunta ${pad(currentPollStep + 1)} / ${pad(pollQuestions.length)}`;
+    pollQType.textContent = q.type;
+    pollQuestionEl.textContent = q.question;
+    pollResponsesCount.textContent = `${pollTotalRespondents} ${pollTotalRespondents === 1 ? 'Lab' : 'Labs'}`;
+
+    const totalVotes = q.options.reduce((acc, o) => acc + o.count, 0);
+    const maxCount = Math.max(0, ...q.options.map((o) => o.count));
+    const denom = q.multi ? Math.max(1, pollTotalRespondents) : Math.max(1, totalVotes);
+
+    pollBarsEl.innerHTML = q.options.map((o) => {
+      const pct = totalVotes === 0 && !q.multi ? 0 : Math.round((o.count / denom) * 100);
+      const isLeader = maxCount > 0 && o.count === maxCount;
+      return `
+        <div class="poll-bar-row ${isLeader ? 'is-leader' : ''}">
+          <div class="poll-bar-head">
+            <span class="poll-bar-label">${o.label}</span>
+            <span class="poll-bar-stats">${pct}%<small>${o.count} ${o.count === 1 ? 'voto' : 'votos'}</small></span>
+          </div>
+          <div class="poll-bar-track">
+            <div class="poll-bar-fill" data-target="${Math.min(100, pct)}"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Animate bars smoothly on next frame
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        pollBarsEl.querySelectorAll('.poll-bar-fill').forEach((bar) => {
+          bar.style.width = `${bar.dataset.target}%`;
+        });
+      });
+    });
+
+    const leaders = q.options.filter((o) => o.count === maxCount && maxCount > 0).map((o) => o.label);
+    if (leaders.length) {
+      const pctLeader = Math.round((maxCount / denom) * 100);
+      pollInsightEl.innerHTML = `✦ ${q.insightPrefix} <strong>${leaders.join(' / ')} (${pctLeader}%)</strong>`;
+    } else {
+      pollInsightEl.innerHTML = '✦ Esperando las primeras respuestas…';
+    }
+
+    pollTabs.forEach((t, idx) => t.classList.toggle('is-active', idx === currentPollStep));
+    pollDots.forEach((d, idx) => {
+      d.classList.toggle('is-lit', idx <= currentPollStep);
+      d.classList.toggle('is-current', idx === currentPollStep);
+    });
+  }
+
+  // Demo vote simulator
+  pollSimulateBtn.addEventListener('click', () => {
+    if (isLiveCsv) return;
+    pollTotalRespondents += 1;
+    pollQuestions.forEach((q) => {
+      if (q.multi) {
+        const picks = Math.max(1, Math.floor(Math.random() * 3) + 1);
+        const idxs = new Set();
+        while (idxs.size < picks) idxs.add(Math.floor(Math.random() * q.options.length));
+        idxs.forEach((i) => { q.options[i].count += 1; });
+      } else {
+        const pick = Math.floor(Math.random() * q.options.length);
+        q.options[pick].count += 1;
+      }
+    });
+    updatePollUI(currentPollStep);
+  });
+
+  // Minimal CSV parser (handles quoted cells)
+  function parseCsv(text) {
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const next = text[i + 1];
+      if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+      else if (ch === '"') { inQuotes = !inQuotes; }
+      else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
+      else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+        if (ch === '\r' && next === '\n') i++;
+        row.push(cell.trim());
+        if (row.some((c) => c !== '')) rows.push(row);
+        row = []; cell = '';
+      } else {
+        cell += ch;
+      }
+    }
+    row.push(cell.trim());
+    if (row.some((c) => c !== '')) rows.push(row);
+    return rows;
+  }
+
+  async function fetchLiveCsv() {
+    if (!SHEET_CSV_URL) return;
+    try {
+      const res = await fetch(`${SHEET_CSV_URL}${SHEET_CSV_URL.includes('?') ? '&' : '?'}t=${Date.now()}`);
+      if (!res.ok) return;
+      const csv = await res.text();
+      const rows = parseCsv(csv).slice(1); // Skip header row
+      pollTotalRespondents = rows.length;
+
+      pollQuestions.forEach((q) => {
+        q.options.forEach((o) => { o.count = 0; });
+        rows.forEach((r) => {
+          const raw = (r[q.csvCol] || '').toLowerCase();
+          if (!raw) return;
+          q.options.forEach((o) => {
+            const key = o.label.toLowerCase();
+            if (q.multi ? raw.includes(key) : raw === key || raw.includes(key)) {
+              o.count += 1;
+            }
+          });
+        });
+      });
+
+      if (!isLiveCsv) {
+        isLiveCsv = true;
+        pollModeBadge.classList.add('is-live');
+        pollModeText.textContent = 'En vivo · Google Sheets';
+        pollSimulateBtn.style.display = 'none';
+        pollQrHint.textContent = 'Escanea con tu celular para responder sin crear cuenta.';
+      }
+      updatePollUI(currentPollStep);
+    } catch (_) {
+      // Keep current state silently if offline
+    }
+  }
+
+  if (SHEET_CSV_URL) {
+    fetchLiveCsv();
+    setInterval(fetchLiveCsv, 5000);
+  }
+
+  // =========================================================================
+  // SIMULACIÓN EN VIVO (SLIDE 8 · 10,000 FC + CONSUMIDOS EN PRODUCCIÓN)
+  // =========================================================================
   const simSteps = [
     {
       lab: 0, mission: 0, fabber: 0,
@@ -113,10 +381,6 @@
   const shownBalances = { lab: 0, mission: 0, fabber: 0 };
   const activeRafs = {};
 
-  function pad(n) {
-    return String(n).padStart(2, '0');
-  }
-
   function formatNum(n) {
     return Math.round(n).toLocaleString('en-US');
   }
@@ -209,6 +473,10 @@
 
     prevBtn.style.opacity = currentSlide === 0 ? '0.35' : '1';
     nextBtn.style.opacity = currentSlide === totalSlides - 1 ? '0.35' : '1';
+
+    if (currentSlide === POLL_INDEX) {
+      updatePollUI(currentPollStep);
+    }
   }
 
   async function enterFullscreenSafe() {
@@ -243,6 +511,11 @@
     }
     firstAdvanceHandled = true;
 
+    if (currentSlide === POLL_INDEX && currentPollStep < pollQuestions.length - 1) {
+      updatePollUI(currentPollStep + 1);
+      return;
+    }
+
     if (currentSlide === SIM_INDEX && currentSimStep < simSteps.length - 1) {
       updateSimUI(currentSimStep + 1);
       return;
@@ -250,14 +523,18 @@
 
     if (currentSlide < totalSlides - 1) {
       currentSlide += 1;
-      if (currentSlide === SIM_INDEX) {
-        updateSimUI(0);
-      }
+      if (currentSlide === POLL_INDEX) updatePollUI(0);
+      if (currentSlide === SIM_INDEX) updateSimUI(0);
       renderSlide();
     }
   }
 
   function goPrev() {
+    if (currentSlide === POLL_INDEX && currentPollStep > 0) {
+      updatePollUI(currentPollStep - 1);
+      return;
+    }
+
     if (currentSlide === SIM_INDEX && currentSimStep > 0) {
       updateSimUI(currentSimStep - 1);
       return;
@@ -265,16 +542,17 @@
 
     if (currentSlide > 0) {
       currentSlide -= 1;
-      if (currentSlide === SIM_INDEX) {
-        updateSimUI(simSteps.length - 1);
-      }
+      if (currentSlide === POLL_INDEX) updatePollUI(pollQuestions.length - 1);
+      if (currentSlide === SIM_INDEX) updateSimUI(simSteps.length - 1);
       renderSlide();
     }
   }
 
   function restart() {
     currentSlide = 0;
+    currentPollStep = 0;
     currentSimStep = 0;
+    updatePollUI(0);
     updateSimUI(0);
     renderSlide();
   }
@@ -350,6 +628,7 @@
   }, { passive: true });
 
   // Initial render
+  updatePollUI(0);
   updateSimUI(0);
   renderSlide();
   syncFullscreenIcon();

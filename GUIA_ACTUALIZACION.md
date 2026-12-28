@@ -22,16 +22,19 @@ fabcoins_presentacion/
 
 ---
 
-## 2. Orden actual de las 8 láminas
+## 2. Orden actual de las 11 láminas
 
 1. **Portada** — `FabCoins` · `Red Fab Lab Perú`
 2. **El desafío** — Máquinas apagadas. Talento esperando.
-3. **Paso 1 · El Lab tokeniza** — `Máquina` · `Servicio` · `Espacio`
-4. **Paso 2 · Misiones claras** — Publica → Separa FC → Fabber aporta → Recibe sus FC
-5. **Paso 3 · Qué hace el fabber** — Reserva equipos · Comparte P2P · Impulso inicial
-6. **Simulación en vivo (`10,000 FC`)** — 5 pasos animados con `→`
-7. **Impacto en la Red Fab Lab Perú** — `+USO` · `+RED` · `+PAÍS`
-8. **Cierre + QR WhatsApp** — `FabCoins Labs | Piloto`
+3. **Encuesta en vivo (5 preguntas)** — Estilo Mentimeter (Modo Demo o Google Sheets CSV)
+4. **Paso 1 · El Lab tokeniza** — `Máquina` · `Servicio` · `Espacio`
+5. **Paso 2 · Misiones claras** — Publica → Separa FC → Fabber aporta → Recibe sus FC
+6. **Ejemplos reales de misiones y montos** — Catálogo real en FC + FabCoins Manager (20%)
+7. **Paso 3 · Qué hace el fabber** — Reserva equipos · Comparte P2P · Impulso inicial
+8. **Simulación en vivo (`10,000 FC`)** — 5 pasos animados con `→`
+9. **Acompañamiento · Piloto de 2 meses** — 4 fases (semanal → quincenal)
+10. **Impacto en la Red Fab Lab Perú** — `+USO` · `+RED` · `+PAÍS`
+11. **Cierre + QR WhatsApp** — `FabCoins Labs | Piloto`
 
 ---
 

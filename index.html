@@ -10,13 +10,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tiogeny.github.io/fabcoins_presentacion/">
   <meta property="og:title" content="FabCoins | Red Fab Lab Perú">
-  <meta property="og:description" content="La economía circular para la fabricación digital. Presentación interactiva con simulación en vivo.">
+  <meta property="og:description" content="La economía circular para la fabricación digital. Presentación interactiva con encuesta y simulación en vivo.">
   <meta property="og:image" content="https://tiogeny.github.io/fabcoins_presentacion/assets/og-share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FabCoins | Red Fab Lab Perú">
-  <meta name="twitter:description" content="La economía circular para la fabricación digital. Presentación interactiva con simulación en vivo.">
+  <meta name="twitter:description" content="La economía circular para la fabricación digital. Presentación interactiva con encuesta y simulación en vivo.">
   <meta name="twitter:image" content="https://tiogeny.github.io/fabcoins_presentacion/assets/og-share.png">
 
   <link rel="icon" type="image/webp" href="assets/logo-icon.webp">
@@ -39,7 +39,7 @@
     </div>
 
     <div class="hud-controls">
-      <span class="slide-counter" id="slideCounter">01 / 08</span>
+      <span class="slide-counter" id="slideCounter">01 / 11</span>
 
       <button class="icon-btn" id="themeToggle" type="button" title="Cambiar modo claro/oscuro (T)" aria-label="Cambiar modo claro/oscuro">
         <svg id="themeIconMoon" viewBox="0 0 24 24" aria-hidden="true">
@@ -69,7 +69,7 @@
     </div>
   </header>
 
-  <!-- Deck (8 slides, zero redundancy) -->
+  <!-- Deck (11 slides) -->
   <main class="deck" id="deck">
 
     <!-- SLIDE 1: PORTADA -->
@@ -156,8 +156,58 @@
       </div>
     </section>
 
-    <!-- SLIDE 3: PASO 1 · QUÉ TOKENIZA EL LAB (3 TIPOS DE ACTIVO) -->
-    <section class="slide" data-slide="2">
+    <!-- SLIDE 3: ENCUESTA EN VIVO (ESTILO MENTIMETER) -->
+    <section class="slide" data-slide="2" id="pollSlide">
+      <div class="slide-inner poll-inner">
+        <div class="poll-topbar reveal d1">
+          <div class="poll-status-group">
+            <span class="poll-live-badge" id="pollModeBadge">
+              <span class="pulse-dot"></span>
+              <span id="pollModeText">Datos de ejemplo · Modo Demo</span>
+            </span>
+            <span class="poll-responses-pill" id="pollResponsesCount">12 Labs</span>
+          </div>
+
+          <div class="poll-actions">
+            <button class="poll-sim-btn" id="pollSimulateBtn" type="button" title="Simular una nueva respuesta en modo demo">
+              +1 respuesta demo
+            </button>
+          </div>
+        </div>
+
+        <div class="poll-tabs reveal d1" id="pollTabs" role="tablist" aria-label="Preguntas de la encuesta"></div>
+
+        <div class="poll-stage reveal d2">
+          <div class="poll-main-card">
+            <div class="poll-q-meta">
+              <span class="poll-q-num" id="pollQNum">Pregunta 01 / 05</span>
+              <span class="poll-q-type" id="pollQType">Opción única</span>
+            </div>
+            <h2 class="poll-question" id="pollQuestion">
+              ¿Qué % del tiempo tus máquinas están sin uso?
+            </h2>
+
+            <div class="poll-bars" id="pollBars" aria-live="polite"></div>
+
+            <div class="poll-insight" id="pollInsight"></div>
+          </div>
+
+          <aside class="poll-side-card">
+            <div class="poll-qr-label">Participa desde tu celular</div>
+            <div class="poll-qr-box" id="pollQrBox">
+              <img src="assets/qr-whatsapp.png" id="pollQrImg" alt="QR para responder la encuesta">
+            </div>
+            <p class="poll-qr-hint" id="pollQrHint">
+              Sin crear cuenta · Conecta tu Google Sheet CSV en <code>app.js</code> para ver votos reales en vivo.
+            </p>
+            <div class="poll-dots" id="pollDots"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PASO 1 · QUÉ TOKENIZA EL LAB (3 TIPOS DE ACTIVO) -->
+    <section class="slide" data-slide="3">
       <div class="slide-inner">
         <span class="eyebrow is-blue reveal d1"><span class="dot"></span>Paso 1 · En el laboratorio</span>
         <h2 class="headline reveal d1">
@@ -203,8 +253,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 4: PASO 2 · MISIONES CLARAS -->
-    <section class="slide" data-slide="3">
+    <!-- SLIDE 5: PASO 2 · MISIONES CLARAS -->
+    <section class="slide" data-slide="4">
       <div class="slide-inner">
         <span class="eyebrow is-blue reveal d1"><span class="dot"></span>Paso 2 · Del Lab al Fabber</span>
         <h2 class="headline reveal d1">
@@ -245,8 +295,98 @@
       </div>
     </section>
 
-    <!-- SLIDE 5: PASO 3 · QUÉ HACE EL FABBER -->
-    <section class="slide" data-slide="4">
+    <!-- SLIDE 6: EJEMPLOS REALES DE MISIONES Y MONTOS -->
+    <section class="slide" data-slide="5">
+      <div class="slide-inner missions-ref-inner">
+        <span class="eyebrow is-green reveal d1"><span class="dot"></span>Referencia real · Catálogo de misiones</span>
+        <h2 class="headline reveal d1" style="font-size: clamp(2rem, 4.4vw, 3.6rem);">
+          Ejemplos de <span class="accent-blue">misiones</span> y montos en <span class="accent-green">FC</span>
+        </h2>
+
+        <div class="missions-catalog-grid reveal d2">
+          <article class="mc-card">
+            <div class="mc-card-head">
+              <h3>Community Manager</h3>
+              <span class="mc-range">30 – 60 FC</span>
+            </div>
+            <ul>
+              <li><span>Publicación en redes (imagen, video, IA)</span><strong>30 FC</strong></li>
+              <li><span>Transmisión en vivo o grabación</span><strong>50 FC</strong></li>
+              <li><span>Gestión de redes y plan de difusión</span><strong>60 FC</strong></li>
+            </ul>
+          </article>
+
+          <article class="mc-card">
+            <div class="mc-card-head">
+              <h3>OpenFab / OpenTalk</h3>
+              <span class="mc-range">50 – 75 FC</span>
+            </div>
+            <ul>
+              <li><span>Expositor de OpenFab</span><strong>50 FC</strong></li>
+              <li><span>Expositor de OpenTalk</span><strong>50 FC</strong></li>
+              <li><span>Coordinación y ejecución del evento</span><strong>75 FC</strong></li>
+            </ul>
+          </article>
+
+          <article class="mc-card">
+            <div class="mc-card-head">
+              <h3>Mantenimiento</h3>
+              <span class="mc-range">100 FC</span>
+            </div>
+            <ul>
+              <li><span>Mantenimiento general de máquinas</span><strong>100 FC</strong></li>
+              <li><span>Reparación de equipo detenido</span><strong>100 FC</strong></li>
+              <li><span>Inventario general del laboratorio</span><strong>100 FC</strong></li>
+            </ul>
+          </article>
+
+          <article class="mc-card">
+            <div class="mc-card-head">
+              <h3>Formulación de proyectos</h3>
+              <span class="mc-range">120 – 150 FC</span>
+            </div>
+            <ul>
+              <li><span>Video para aplicación / convocatoria</span><strong>120 FC</strong></li>
+              <li><span>Análisis y formulación técnica con aliados</span><strong>150 FC</strong></li>
+            </ul>
+          </article>
+
+          <article class="mc-card">
+            <div class="mc-card-head">
+              <h3>Módulo expositivo</h3>
+              <span class="mc-range">30 – 500 FC</span>
+            </div>
+            <ul>
+              <li><span>Expositor en módulo</span><strong>30 FC</strong></li>
+              <li><span>Instalación y desinstalación</span><strong>150 FC</strong></li>
+              <li><span>Coordinación de fabricación</span><strong>250 FC</strong></li>
+              <li><span>Diseño modular + archivos y manual</span><strong>500 FC</strong></li>
+            </ul>
+          </article>
+
+          <article class="mc-card is-highlight">
+            <div class="mc-card-head">
+              <h3>FabCoins Manager</h3>
+              <span class="mc-range is-green">20%</span>
+            </div>
+            <p class="mc-desc">
+              Rol clave que administra, valida evidencias y coordina la entrega de FabCoins del mes.
+            </p>
+            <div class="mc-kpi">
+              <span>Ejemplo mensual</span>
+              <strong>3,110 FC + 622 FC (20%) = 3,732 FC</strong>
+            </div>
+          </article>
+        </div>
+
+        <p class="asset-note reveal d3">
+          Misiones rápidas de entrada para nuevos fabbers: <strong>Limpieza de artículos (5 FC)</strong> · <strong>Post / registro foto+video (10 FC)</strong> · <strong>Limpieza general (50 FC)</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PASO 3 · QUÉ HACE EL FABBER -->
+    <section class="slide" data-slide="6">
       <div class="slide-inner">
         <span class="eyebrow is-green reveal d1"><span class="dot"></span>Paso 3 · Valor en movimiento</span>
         <h2 class="headline reveal d1">
@@ -284,8 +424,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 6: SIMULACIÓN EN VIVO (EL CLÍMAX) -->
-    <section class="slide" data-slide="5" id="simSlide">
+    <!-- SLIDE 8: SIMULACIÓN EN VIVO (EL CLÍMAX) -->
+    <section class="slide" data-slide="7" id="simSlide">
       <div class="slide-inner sim-inner">
         <span class="eyebrow is-green reveal d1"><span class="dot"></span>Simulación en vivo · Usa → para avanzar</span>
         <h2 class="headline reveal d1" style="font-size: clamp(1.95rem, 4.3vw, 3.45rem);">
@@ -346,8 +486,65 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: POTENCIAL RED FAB LAB PERÚ -->
-    <section class="slide" data-slide="6">
+    <!-- SLIDE 9: ACOMPAÑAMIENTO · PILOTO DE 2 MESES -->
+    <section class="slide" data-slide="8">
+      <div class="slide-inner">
+        <span class="eyebrow is-blue reveal d1"><span class="dot"></span>Acompañamiento · Piloto de 2 meses</span>
+        <h2 class="headline reveal d1" style="font-size: clamp(2rem, 4.6vw, 3.8rem);">
+          Te acompañamos en <span class="accent-green">4 fases</span>
+        </h2>
+
+        <div class="roadmap-grid reveal d2">
+          <article class="rm-card">
+            <div class="rm-top">
+              <span class="rm-phase">Fase 1</span>
+              <span class="rm-time">Sem 1 – 2</span>
+            </div>
+            <h3>Activación e inventario</h3>
+            <p>Alta del Lab, registro de Máquina, Servicio y Espacio, y primera tokenización.</p>
+            <span class="rm-cadence">Reunión semanal · 45 min</span>
+          </article>
+
+          <article class="rm-card">
+            <div class="rm-top">
+              <span class="rm-phase">Fase 2</span>
+              <span class="rm-time">Sem 3 – 4</span>
+            </div>
+            <h3>Misiones y Manager</h3>
+            <p>Publicación de 3 a 5 misiones prioritarias, rol FabCoins Manager y convocatoria.</p>
+            <span class="rm-cadence">Reunión quincenal</span>
+          </article>
+
+          <article class="rm-card">
+            <div class="rm-top">
+              <span class="rm-phase">Fase 3</span>
+              <span class="rm-time">Sem 5 – 6</span>
+            </div>
+            <h3>Operación real</h3>
+            <p>Aprobación de entregas, pago en FC y primeras reservas consumidas en producción.</p>
+            <span class="rm-cadence">Reunión quincenal</span>
+          </article>
+
+          <article class="rm-card is-green">
+            <div class="rm-top">
+              <span class="rm-phase">Fase 4</span>
+              <span class="rm-time">Sem 7 – 8</span>
+            </div>
+            <h3>Balance y escala</h3>
+            <p>Revisión de horas activadas, FC emitidos vs. consumidos y plan para el siguiente ciclo.</p>
+            <span class="rm-cadence">Cierre + hoja de ruta</span>
+          </article>
+        </div>
+
+        <div class="shield-banner reveal d3">
+          <span>💬</span>
+          <span>Soporte continuo por el grupo de WhatsApp <strong>FabCoins Labs | Piloto</strong> (extensible a 3 meses si el Lab arranca desde cero).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: POTENCIAL RED FAB LAB PERÚ -->
+    <section class="slide" data-slide="9">
       <div class="slide-inner">
         <span class="eyebrow is-blue reveal d1"><span class="dot"></span>Impacto en la red</span>
         <h2 class="headline reveal d1">
@@ -377,8 +574,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 8: CIERRE + QR WHATSAPP -->
-    <section class="slide" data-slide="7">
+    <!-- SLIDE 11: CIERRE + QR WHATSAPP -->
+    <section class="slide" data-slide="10">
       <div class="slide-inner">
         <div class="closing-grid reveal d1">
           <div class="closing-copy">

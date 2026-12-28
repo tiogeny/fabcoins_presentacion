@@ -22,12 +22,11 @@ Presentación web estática de **11 láminas** tipo *keynote* para explicar visu
 10. **Acompañamiento · Piloto de 2 meses** — 4 fases (semanal → quincenal + WhatsApp)
 11. Cierre + QR WhatsApp (`FabCoins Labs | Piloto`)
 
-## Conectar la encuesta en vivo (Google Sheets)
+## Encuesta en vivo conectada
 
-1. Crea un Google Form con las 5 preguntas (sin exigir inicio de sesión) y vincula sus respuestas a un Google Sheet.
-2. En Google Sheets ve a **Archivo → Compartir → Publicar en la web → CSV**.
-3. Pega ese enlace en `SHEET_CSV_URL` al inicio de `app.js` (y actualiza `POLL_QR_IMAGE` con el QR del Form si quieres).
-4. Si `SHEET_CSV_URL` está vacío, la presentación funciona automáticamente en **Modo Demo** con botón `+1 respuesta demo`.
+- **Google Form (compartir en el chat):** https://docs.google.com/forms/d/e/1FAIpQLSettyLgaFnJBv1uQLVk_m9EQK1cheVF_bThEd2_MS17Tjet2A/viewform
+- **QR de la encuesta:** `assets/qr-encuesta.png`
+- **Actualización automática:** conectada a `SHEET_CSV_URL` en `app.js` (refresca cada 5 segundos). Si se deja vacío, vuelve a Modo Demo con botón `+1 respuesta demo`.
 
 ## Atajos de teclado
 

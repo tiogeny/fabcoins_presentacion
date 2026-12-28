@@ -17,6 +17,7 @@ fabcoins_presentacion/
     ├── logo-icon.webp  # Isotipo de FabCoins
     ├── fablab-logo.png # Logo de Fab Lab
     ├── og-share.png    # Imagen 1200×630 para WhatsApp y redes sociales
+    ├── qr-encuesta.png # QR del Google Form de la encuesta en vivo
     └── qr-whatsapp.png # QR real del grupo "FabCoins Labs | Piloto"
 ```
 

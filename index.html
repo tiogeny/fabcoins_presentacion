@@ -161,15 +161,15 @@
       <div class="slide-inner poll-inner">
         <div class="poll-topbar reveal d1">
           <div class="poll-status-group">
-            <span class="poll-live-badge" id="pollModeBadge">
+            <span class="poll-live-badge is-live" id="pollModeBadge">
               <span class="pulse-dot"></span>
-              <span id="pollModeText">Datos de ejemplo · Modo Demo</span>
+              <span id="pollModeText">En vivo · Google Sheets</span>
             </span>
-            <span class="poll-responses-pill" id="pollResponsesCount">12 Labs</span>
+            <span class="poll-responses-pill" id="pollResponsesCount">0 Labs</span>
           </div>
 
           <div class="poll-actions">
-            <button class="poll-sim-btn" id="pollSimulateBtn" type="button" title="Simular una nueva respuesta en modo demo">
+            <button class="poll-sim-btn" id="pollSimulateBtn" type="button" title="Simular una nueva respuesta en modo demo" style="display:none">
               +1 respuesta demo
             </button>
           </div>
@@ -195,10 +195,10 @@
           <aside class="poll-side-card">
             <div class="poll-qr-label">Participa desde tu celular</div>
             <div class="poll-qr-box" id="pollQrBox">
-              <img src="assets/qr-whatsapp.png" id="pollQrImg" alt="QR para responder la encuesta">
+              <img src="assets/qr-encuesta.png" id="pollQrImg" alt="QR para responder la encuesta rápida de FabCoins">
             </div>
             <p class="poll-qr-hint" id="pollQrHint">
-              Sin crear cuenta · Conecta tu Google Sheet CSV en <code>app.js</code> para ver votos reales en vivo.
+              Escanea con tu celular para responder sin crear cuenta.
             </p>
             <div class="poll-dots" id="pollDots"></div>
           </aside>

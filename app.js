@@ -4,8 +4,8 @@
   // 1. En Google Sheets: Archivo → Compartir → Publicar en la web → CSV
   // 2. Pega el enlace aquí. Si está vacío, se usa automáticamente el MODO DEMO.
   // =========================================================================
-  const SHEET_CSV_URL = '';
-  const POLL_QR_IMAGE = 'assets/qr-whatsapp.png'; // Reemplaza por el QR de tu Google Form cuando lo tengas
+  const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT1RJCVOfLXyzH0aSh3W1M1fRcd_P2MDzqJZXMqz5KqWXS_2oMD8Wg0kI1alYdDkSqaqbM8TEZmhEgw/pub?output=csv';
+  const POLL_QR_IMAGE = 'assets/qr-encuesta.png';
 
   const slides = Array.from(document.querySelectorAll('.slide'));
   const totalSlides = slides.length;
@@ -121,6 +121,14 @@
   const pollQrHint = document.getElementById('pollQrHint');
 
   if (pollQrImg) pollQrImg.src = POLL_QR_IMAGE;
+
+  // Cuando hay CSV real conectado, arrancar limpio en 0 hasta que llegue la primera lectura
+  if (SHEET_CSV_URL) {
+    pollTotalRespondents = 0;
+    pollQuestions.forEach((q) => {
+      q.options.forEach((o) => { o.count = 0; });
+    });
+  }
 
   pollQuestions.forEach((q, idx) => {
     const tab = document.createElement('button');

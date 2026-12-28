@@ -32,8 +32,8 @@ fabcoins_presentacion/
 6. **Ejemplos reales de misiones y montos** — Catálogo real en FC + FabCoins Manager (20%)
 7. **Paso 3 · Qué hace el fabber** — Reserva equipos · Comparte P2P · Impulso inicial
 8. **Simulación en vivo (`10,000 FC`)** — 5 pasos animados con `→`
-9. **Acompañamiento · Piloto de 2 meses** — 4 fases (semanal → quincenal)
-10. **Impacto en la Red Fab Lab Perú** — `+USO` · `+RED` · `+PAÍS`
+9. **Impacto en la Red Fab Lab Perú** — `+USO` · `+RED` · `+PAÍS`
+10. **Acompañamiento · Piloto de 2 meses** — 4 fases (semanal → quincenal)
 11. **Cierre + QR WhatsApp** — `FabCoins Labs | Piloto`
 
 ---

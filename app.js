@@ -88,11 +88,11 @@
       ]
     },
     {
-      short: 'P5 · Manager',
+      short: 'P5 · Coordinación',
       type: 'Opción única',
       csvCol: 5,
       multi: false,
-      question: '¿Tienen a alguien que valide misiones (FabCoins Manager)?',
+      question: '¿Tienen a alguien que pueda apoyar coordinando actividades del Lab?',
       insightPrefix: 'Preparación para el piloto:',
       options: [
         { label: 'Sí', count: 4 },

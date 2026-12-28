@@ -18,8 +18,8 @@ Presentación web estática de **11 láminas** tipo *keynote* para explicar visu
 6. **Ejemplos reales de misiones y montos en FC** — CM, OpenFab/OpenTalk, Mantenimiento, Proyectos, Módulo expositivo y FabCoins Manager (20%)
 7. Paso 3 — Qué hace el fabber con sus FC
 8. **Simulación en vivo (`10,000 FC`)** — 5 pasos animados con `→` (incluye `100 FC consumidos en producción`)
-9. **Acompañamiento · Piloto de 2 meses** — 4 fases (semanal → quincenal + WhatsApp)
-10. Impacto en la Red Fab Lab Perú (`+USO` · `+RED` · `+PAÍS`)
+9. Impacto en la Red Fab Lab Perú (`+USO` · `+RED` · `+PAÍS`)
+10. **Acompañamiento · Piloto de 2 meses** — 4 fases (semanal → quincenal + WhatsApp)
 11. Cierre + QR WhatsApp (`FabCoins Labs | Piloto`)
 
 ## Conectar la encuesta en vivo (Google Sheets)
